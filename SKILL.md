@@ -1,0 +1,87 @@
+---
+name: swiss-interactive-courseware
+description: >-
+  Build rigorous, 100% offline, Swiss-Distill v6.5 interactive technical lessons
+  and visual monographs: feathered mineral-wash hero headers with page-wide
+  tactile engraving emphasis, Google Latin + LXGW WenKai typography, dense
+  PPT-exportable canonical SVG architecture plates with numeric heatmap insets,
+  fluid kinetic 2D pedagogical motion primitives, Scrollama sticky matrices &
+  elastic LaTeX formula walkthrough spotlights, light-paper code-tensor
+  walkthroughs, strictly scoped Three.js 3D manifolds, and a high-density
+  book-margin Teacher Marginalia system. Use when the user asks to create,
+  expand, or refine an interactive technical lesson, courseware, or visual paper
+  monograph.
+---
+
+# Swiss-Distill v6.5 Interactive Courseware Workflow
+
+Use this runbook whenever creating or upgrading an interactive technical teaching webpage, study monograph, or multi-module curriculum.
+
+## 1. Audience & High-Density Pedagogical Anchoring
+- **Calibrate to prior mastery**: Never re-explain basics the reader already mastered. Anchor every new mechanism by contrasting it directly against the user's known baseline (e.g., Prefill GEMM vs. Decode GEMV, standard MHA vs. GQA/PagedAttention).
+- **Clarify scope upfront**: When given an ambiguous placeholder or multi-topic syllabus, ask concisely which topic(s) and packaging format (standalone monograph SPA vs. multi-HTML curriculum) the user prefers.
+- **High-density textbook rigor (Never sparse demo fluff)**:
+  - Expand main `.prose` to full column width (`max-width: 100%`, compact `line-height: 1.80`, concise section padding).
+  - Structure insights cleanly into numbered subsections, frameless `.swiss-theorem` callout blocks (`PROPOSITION`, `PROPERTY`, `LEMMA`, `BOUND`), `.dense-bullets` proofs/properties, and `12`–`20` dense teacher marginalia annotations per chapter.
+  - Derive every formula from tensor shapes, algebraic group properties, or hardware ratios rather than asking the student to rote-memorize.
+
+## 2. Seven-Part Pedagogical Skeleton & Strict Visual Modality Matrix
+Every complete interactive monograph follows a cohesive progressive arc, assigning each concept to its highest-clarity visual modality (never forcing Three.js 3D onto 2D workflows):
+
+| Concept / Teaching Moment | Required Modality | v6.5 Engine API & Container |
+| --- | --- | --- |
+| Live token generation & GPU hierarchy flow (Frame-0 alive!) | **Dense Living Flow Field** | `renderFlowArcStage` or domain equivalent (tiled memory banks, pulsing compute arrays, live utilization gauges, switchable modes) |
+| Model architecture for study & PowerPoint slides | **High-Density Publication Architecture Plate + PPT Export** | `renderCanonicalArchDiagram` + `exportSvgForPpt` (`1040×490` dense nested enclosures, inline equations, numeric heatmap inset, complexity balance box, `.svg` & 3× `.png` export — zero hollow whitespace) |
+| Multi-step algebraic equations & derivations | **Scrollama Interactive LaTeX Formula Walkthrough** | `renderFormulaWalkthrough` (KaTeX `\htmlClass{fw-term fw-t<k>}{...}` + elastic `.formula-focus-box` spotlight + Scrollama narrative & clickable terms) |
+| Rotations, inner products, projections, 2D planes | **Interactive 2D Math Plane** | `renderInteractiveMathPlane` (Pointer-drag handles, synced cosine curve, shift-invariance proof) |
+| Head grouping (`MHA → GQA → MQA`), pipelines, loop/warp partition | **Animated 2D Multi-Head Dataflow** | `renderMultiHead2DFlow` or dual-pane 2D comparison (Glowing packets, live bandwidth savings & `RollingNumber` compression) |
+| Complexity collapse (`O(n²) → O(n)`) & kinetic block tiling | **Kinetic Scrollama Sticky Matrix** | `renderScrollyMatrix` or domain tiling grid (Projection beams, live cell values, animated rescale pulse bar, sticky probe) |
+| Virtual-to-physical memory paging & Prefix CoW | **Bezier Memory Table Mapper** | `renderBezierMapper` (`+ token`, `CoW ref=2`, contiguous fragmentation diff) |
+| Hyperparameter sizing & hardware boundaries | **60fps Interpolated Budget Calculator** | `renderKvCalculator` (Animated stacked bars, ghost baseline, H100/A100 threshold) |
+| Small-scale exact arithmetic & causal masks | **Clickable Numeric Heatmap Matrix** | `renderNumericMatrix` (Masked upper-triangle hatch, cell inspection) |
+| Mapping math formulas directly to PyTorch kernels | **Light Archival Code + Tensor Walkthrough** | `renderCodeTensorWalkthrough` (Dual-mode light `.code-plate` + elastic `.code-focus-bar` synced to live HBM/SRAM/Register SVG) |
+| Roofline models, VRAM scaling laws, Pareto frontiers | **Pure-SVG Multi-Panel Scientific Plots** | `.sci-figure` + `renderSciLineChart` / `renderSciBarChart` / `renderSciScatterChart` |
+| **Genuinely 3D abstract math / spatial topology ONLY** | **On-Demand Three.js 3D Stage** | `createThreeStage` (e.g., **3D Multi-Frequency RoPE Phase Helix**, **3D Safe-Softmax FP16 Overflow Surface**, **3D Non-Convex Loss Saddle Landscape** — NEVER plain Q/K/V boxes) |
+
+## 3. Swiss-Distill v6.5 Aesthetic & Anti-Regression Invariants
+
+### Visual Craft & Anti-AI-Slop Discipline
+- **Page-Wide Tactile Engraving System (Never Hero-Only)**:
+  - Keep `html[data-tex]` synced via `SwissPedagogy.setTexture(texKey)` (`fluted` / `halftone` / `engraving` / `fine-grid`) whenever hero texture pills or theme palettes change.
+  - Propagate restrained feathered engraving washes (via CSS `mask-image` fading seamlessly into `var(--bg-paper)`) onto `.swiss-theorem`, `.math-block`, `.fw-sticky-plate`, `.swiss-engrave-stage` headers, and key SVG focus chambers (using theme-reactive SVG `<pattern>` defs) to give key takeaways tactile weight — never isolate engraving textures solely inside the opening hero.
+- **No Theme Swatch Showcase Walls Inside Real Monographs**:
+  - **NEVER** render the 5-card large theme specimen gallery (`#specimen-theme-gallery`) inside a real paper study monograph or technical course! Keep theme switching sleek inside the topbar 5-dot switcher + Hero texture pills. Reserve the swatch gallery strictly for standalone design-system showcase demos.
+- **Seamless Feathered Mineral Hero (Zero Hard Cutout Edges)**:
+  - Use `.swiss-hero-feathered` topped by the 4px `.hero-spectrum-bar` and subtle optical texture (`.hero-feathered-tex.tex-fluted/halftone/engraving/fine-grid`) masked with a vertical transparency gradient into `var(--bg-paper)` (`linear-gradient(180deg, var(--hero-wash-top) 0%, var(--hero-wash-mid) 56%, var(--bg-paper) 100%)`).
+  - **NEVER** slap an un-feathered dark box directly atop light paper with a harsh horizontal edge.
+- **Dense Interactive & PPT Visual Craft (Zero Sparse Wireframe Boxes)**:
+  - Never ship bare 3-box skeleton diagrams for Hero flows or PPT plates: depict partitioned memory banks, compute systolic/WMMA grids, utilization gauges, numeric heatmap cells, explicit tensor shapes/byte footprints, and complexity balance callouts cleanly without hollow voids.
+- **Anti-Box / Anti-Card Discipline**: Prose, math displays, theorems, tables (`.swiss-table` Booktabs), interactive calculators, and marginalia breathe directly on warm mineral archival paper (`#F4F4EE` default) separated strictly by whitespace and `1px` hairlines. Never wrap sections in nested white rounded boxes, drop shadows, or rainbow border pills.
+- **Five Theme-Reactive Mineral Palettes**: `moss` (**Moss Light**, default), `harbor` (**Harbor Dawn**), `sage` (**Sage Horizon**), `kelp` (**Kelp Forest**), and `yuzu` (**Yuzu Grove**). Map SVG diagram/motion colors via CSS custom properties (`var(--k)`, `var(--v)`, `var(--q)`, `var(--bg-paper)`, `var(--rule-heavy)`) so every theme switch recolors the entire page and all interactive SVGs live.
+- **100% Offline Bilingual Typography Stack**:
+  - **Latin, Numerals & UI**: `Plus Jakarta Sans Variable` + `Roboto Mono Variable` (`tabular-nums`).
+  - **Chinese Display & Prose**: `Noto Serif SC` / `Source Han Serif SC` (headings) + `LXGW WenKai Screen` (霞鹜文楷, body prose).
+
+### Hard Engineering Guards (Never Regress These)
+1. **Frame-0 Populated Hero**: Initialize `renderFlowArcStage` already populated (`initialIdx` mid-sequence) so initial paint is never blank.
+2. **Code Plate Whitespace Safety**: `.code-line` inside `.code-plate` MUST use `display: block; white-space: pre;` — **NEVER** `display: flex`, which collapses HTML whitespace between syntax spans (`defdecode_step`).
+3. **Scrollama Sticky Safety**: Keep ancestors (`.swiss-study-shell`, `.swiss-main-col`, `.swiss-page`, `.swiss-section`) free of `overflow: hidden` / `overflow: auto` (use `overflow-x: clip` on `body` only) so `position: sticky` works reliably.
+4. **Marginalia Rail Isolation**: Never apply negative right margins (`.l-wide`) inside `.swiss-main-col` while the sticky `.swiss-marginalia-rail` is attached, preventing page-level horizontal overflow.
+5. **Single-Line RoughNotation Guard**: Always trigger `initRoughMarks` after `document.fonts.ready`, cap at `4`–`6` restrained marks per monograph, and wrap any `circle` or `box` target span in `.rn-nowrap` (`display: inline-block; white-space: nowrap;`) so it can never draw a giant multi-line oval across unrelated lines.
+6. **Number-Flow Init Guard**: `createRollingNumber` passes `animate=false` on initial build and validates `currentStr === expected` inside `rAF` so initial synchronous updates are never overwritten.
+7. **Dual Viewport Integrity**: Both `1440×940` desktop and `780×940` narrow tablet viewports MUST maintain `document.documentElement.scrollWidth <= window.innerWidth`.
+
+## 4. High-Density Teacher Marginalia & 6-Color Highlighter System
+- **Six Annotation Types**: `plain` (**说人话**), `why` (**为什么**), `derive` (**怎么来的**), `example` (**举个例子**), `link` (**知识关联**), `pitfall` (**容易误解**), each mapped to a color-coded left stripe in `.marg-card[data-type]`.
+- **Three Mastery Tiers**: `core` (`★ 必须掌握`), `recommended` (`◆ 建议理解`), `advanced` (`▲ 进阶拓展`), with filter dropdowns + global clean-reading toggle (`✎ 教师批注: 开 / 关`).
+- **Execution Order**: Call `renderMath(document.body)` and `highlightAllCodeBlocks()` **before** `initAnnotations(...)`, verify zero overlapping target substrings against `.rn` spans or KaTeX `$...$`, and keep Spotlight sleek at initial load instead of duplicating `#01` right above `#01`.
+
+## 5. Offline-First Packaging & API Reference
+1. **Copy-and-Go Bundle**: Copy [swiss-system.css](./resources/swiss-system.css), [pedagogy-engine.js](./resources/pedagogy-engine.js), and the full offline [vendor/](./resources/vendor/) folder (`plus-jakarta`, `roboto-mono`, `lxgw`, `katex`, `rough-notation.iife.js`, `scrollama.min.js`, `three.min.js`) into `<course>/assets/`.
+2. **HTML Boilerplate & Engine Signatures**: Follow [v6-api-reference.md](./references/v6-api-reference.md) for the exact `<head>` / `<script>` tags and `window.SwissPedagogy` options.
+3. **Zero CDN / Zero ESM**: Never inject external CDN URLs or `<script type="module">` tags so opening via `file://` works instantaneously without CORS issues or internet access.
+
+## 6. Academic Rigor Audit & Dual Verification (Mandatory)
+1. **Academic Rigor Audit**: Audit all headings, `.swiss-theorem` headers, equations, and quiz explanations against [academic-rigor-checklist.md](./references/academic-rigor-checklist.md) — zero coined theorems (`THEOREM X.Y` for informal rules), precise mathematical terms, explicit empirical boundaries, and strict 2D-vs-3D modality discipline.
+2. **Static & Anti-Regression Verification**: Run `python <skill>/scripts/verify_course.py <course_dir>` to confirm exit code `0`: zero JS syntax errors, zero missing IDs, 100% annotation highlight/formula matches, zero missing local assets, zero CDN/module tags, `.code-line` non-flex guard, `.rn-nowrap` single-line guard, and zero rigor flags.
+3. **Headless Chrome CDP / Browser QA**: Inspect rendered pages at `1440×940` and `780×940` verifying zero console/runtime errors, all vendored fonts loaded, zero `.katex-error`, `scrollWidth <= innerWidth`, working theme switching, working PPT SVG/PNG export, working Scrollama sticky pinning, and crisp visual spacing via screenshots.
