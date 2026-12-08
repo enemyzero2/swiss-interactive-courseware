@@ -1,9 +1,11 @@
 ---
 name: swiss-interactive-courseware
 description: >-
-  Build rigorous, 100% offline, Swiss-Distill v6.5 interactive technical lessons
-  and visual monographs: feathered mineral-wash hero headers with page-wide
-  tactile engraving emphasis, Google Latin + LXGW WenKai typography, dense
+  Build rigorous, 100% offline, Swiss-Distill v6.6 interactive technical lessons
+  and visual monographs: dual-layer progressive scaffolding (collapsible §00
+  primer, upfront experimental protocol briefs, and .term-gloss inline hover
+  glossary), feathered mineral-wash hero headers with page-wide tactile
+  engraving emphasis, Google Latin + LXGW WenKai typography, dense
   PPT-exportable canonical SVG architecture plates with numeric heatmap insets,
   fluid kinetic 2D pedagogical motion primitives, Scrollama sticky matrices &
   elastic LaTeX formula walkthrough spotlights, light-paper code-tensor
@@ -13,13 +15,18 @@ description: >-
   monograph.
 ---
 
-# Swiss-Distill v6.5 Interactive Courseware Workflow
+# Swiss-Distill v6.6 Interactive Courseware Workflow
 
 Use this runbook whenever creating or upgrading an interactive technical teaching webpage, study monograph, or multi-module curriculum.
 
-## 1. Audience & High-Density Pedagogical Anchoring
-- **Calibrate to prior mastery**: Never re-explain basics the reader already mastered. Anchor every new mechanism by contrasting it directly against the user's known baseline (e.g., Prefill GEMM vs. Decode GEMV, standard MHA vs. GQA/PagedAttention).
-- **Clarify scope upfront**: When given an ambiguous placeholder or multi-topic syllabus, ask concisely which topic(s) and packaging format (standalone monograph SPA vs. multi-HTML curriculum) the user prefers.
+## 1. Audience, Dual-Layer Accessibility & First-Mention Discipline
+- **Clarify scope & baseline upfront**: When given an ambiguous placeholder or multi-topic syllabus, ask concisely which topic(s), target reader baseline (beginner / intermediate / domain specialist), and packaging format (standalone monograph SPA vs. multi-HTML curriculum) the user prefers.
+- **Dual-Layer Progressive Scaffolding (Dense for Experts, Zero-Friction for Beginners)**:
+  - Keep main `.prose` crisp and non-repetitive for specialists, while guaranteeing immediate zero-noise lifelines so readers with weaker foundations never hit an unexplained wall:
+    1. **Collapsible `§00` Prerequisite & Notation Primer (`<details class="swiss-prereq">`)**: Place right below the Hero and before `§01`, **collapsed by default** (zero clutter for experts, 1-click expandable for newcomers) with 4–8 plain-language foundational concepts and a key tensor/symbol notation table.
+    2. **First-Mention Self-Containment (首次出现必声明)**: Every domain term, acronym, dataset, baseline method, metric, or ablation variant MUST be declared in 1 concise plain sentence on its **first appearance** (what it is, what it does/measures, why it is here). Never parachute naked jargon into prose or diagrams.
+    3. **Experimental Protocol Brief First (实验先立靶子再放图)**: Before ANY experimental chart, benchmark table, ablation matrix, or evaluation figure, insert a `.swiss-exp-brief` block declaring **all** experimental items upfront: datasets/tasks, compared baselines, metrics with explicit optimization direction (`↑ 越高越好` / `↓ 越低越好`) & units, and controlled variables.
+    4. **Inline Hover Glossary (`.term-gloss` + `SwissPedagogy.initGlossary`)**: Attach `.term-gloss[data-term]` (light dashed underline, non-intrusive) to prerequisite concepts and **repeat mentions of experimental items/baselines** in later sections so readers never lose track halfway through a long paper.
 - **High-density textbook rigor (Never sparse demo fluff)**:
   - Expand main `.prose` to full column width (`max-width: 100%`, compact `line-height: 1.80`, concise section padding).
   - Structure insights cleanly into numbered subsections, frameless `.swiss-theorem` callout blocks (`PROPOSITION`, `PROPERTY`, `LEMMA`, `BOUND`), `.dense-bullets` proofs/properties, and `12`–`20` dense teacher marginalia annotations per chapter.
@@ -28,8 +35,9 @@ Use this runbook whenever creating or upgrading an interactive technical teachin
 ## 2. Seven-Part Pedagogical Skeleton & Strict Visual Modality Matrix
 Every complete interactive monograph follows a cohesive progressive arc, assigning each concept to its highest-clarity visual modality (never forcing Three.js 3D onto 2D workflows):
 
-| Concept / Teaching Moment | Required Modality | v6.5 Engine API & Container |
+| Concept / Teaching Moment | Required Modality | v6.6 Engine API & Container |
 | --- | --- | --- |
+| Prerequisites, unfamiliar jargon & experimental item definitions | **Dual-Layer Progressive Scaffolding** | `<details class="swiss-prereq">` (`§00` collapsed primer) + `.swiss-exp-brief` (upfront experiment brief) + `.term-gloss` (`initGlossary`) |
 | Live token generation & GPU hierarchy flow (Frame-0 alive!) | **Dense Living Flow Field** | `renderFlowArcStage` or domain equivalent (tiled memory banks, pulsing compute arrays, live utilization gauges, switchable modes) |
 | Model architecture for study & PowerPoint slides | **High-Density Publication Architecture Plate + PPT Export** | `renderCanonicalArchDiagram` + `exportSvgForPpt` (`1040×490` dense nested enclosures, inline equations, numeric heatmap inset, complexity balance box, `.svg` & 3× `.png` export — zero hollow whitespace) |
 | Multi-step algebraic equations & derivations | **Scrollama Interactive LaTeX Formula Walkthrough** | `renderFormulaWalkthrough` (KaTeX `\htmlClass{fw-term fw-t<k>}{...}` + elastic `.formula-focus-box` spotlight + Scrollama narrative & clickable terms) |
@@ -43,7 +51,7 @@ Every complete interactive monograph follows a cohesive progressive arc, assigni
 | Roofline models, VRAM scaling laws, Pareto frontiers | **Pure-SVG Multi-Panel Scientific Plots** | `.sci-figure` + `renderSciLineChart` / `renderSciBarChart` / `renderSciScatterChart` |
 | **Genuinely 3D abstract math / spatial topology ONLY** | **On-Demand Three.js 3D Stage** | `createThreeStage` (e.g., **3D Multi-Frequency RoPE Phase Helix**, **3D Safe-Softmax FP16 Overflow Surface**, **3D Non-Convex Loss Saddle Landscape** — NEVER plain Q/K/V boxes) |
 
-## 3. Swiss-Distill v6.5 Aesthetic & Anti-Regression Invariants
+## 3. Swiss-Distill v6.6 Aesthetic & Anti-Regression Invariants
 
 ### Visual Craft & Anti-AI-Slop Discipline
 - **Page-Wide Tactile Engraving System (Never Hero-Only)**:
@@ -73,8 +81,9 @@ Every complete interactive monograph follows a cohesive progressive arc, assigni
 
 ## 4. High-Density Teacher Marginalia & 6-Color Highlighter System
 - **Six Annotation Types**: `plain` (**说人话**), `why` (**为什么**), `derive` (**怎么来的**), `example` (**举个例子**), `link` (**知识关联**), `pitfall` (**容易误解**), each mapped to a color-coded left stripe in `.marg-card[data-type]`.
+- **`plain` ("说人话") Minimum Quota (`>= 25%`)**: At least **25%** of inline annotations in every monograph MUST be `type: "plain"`, explicitly unpacking high-barrier concepts, equations, or experimental setups in everyday intuition so weaker-foundation readers can filter the margin rail by `类型: 说人话` or `层级: 必须掌握`.
 - **Three Mastery Tiers**: `core` (`★ 必须掌握`), `recommended` (`◆ 建议理解`), `advanced` (`▲ 进阶拓展`), with filter dropdowns + global clean-reading toggle (`✎ 教师批注: 开 / 关`).
-- **Execution Order**: Call `renderMath(document.body)` and `highlightAllCodeBlocks()` **before** `initAnnotations(...)`, verify zero overlapping target substrings against `.rn` spans or KaTeX `$...$`, and keep Spotlight sleek at initial load instead of duplicating `#01` right above `#01`.
+- **Execution Order**: Call `renderMath(document.body)` and `highlightAllCodeBlocks()` **before** `initAnnotations(...)`, then run `initCitations()` and `initGlossary(entries)`. Verify zero overlapping target substrings against `.rn` spans or KaTeX `$...$`, avoid wrapping a `.term-gloss` tag across an annotation's `highlightText` substring, and keep Spotlight sleek at initial load instead of duplicating `#01` right above `#01`.
 
 ## 5. Offline-First Packaging & API Reference
 1. **Copy-and-Go Bundle**: Copy [swiss-system.css](./resources/swiss-system.css), [pedagogy-engine.js](./resources/pedagogy-engine.js), and the full offline [vendor/](./resources/vendor/) folder (`plus-jakarta`, `roboto-mono`, `lxgw`, `katex`, `rough-notation.iife.js`, `scrollama.min.js`, `three.min.js`) into `<course>/assets/`.
@@ -83,5 +92,5 @@ Every complete interactive monograph follows a cohesive progressive arc, assigni
 
 ## 6. Academic Rigor Audit & Dual Verification (Mandatory)
 1. **Academic Rigor Audit**: Audit all headings, `.swiss-theorem` headers, equations, and quiz explanations against [academic-rigor-checklist.md](./references/academic-rigor-checklist.md) — zero coined theorems (`THEOREM X.Y` for informal rules), precise mathematical terms, explicit empirical boundaries, and strict 2D-vs-3D modality discipline.
-2. **Static & Anti-Regression Verification**: Run `python <skill>/scripts/verify_course.py <course_dir>` to confirm exit code `0`: zero JS syntax errors, zero missing IDs, 100% annotation highlight/formula matches, zero missing local assets, zero CDN/module tags, `.code-line` non-flex guard, `.rn-nowrap` single-line guard, and zero rigor flags.
+2. **Static & Anti-Regression Verification**: Run `python <skill>/scripts/verify_course.py <course_dir>` to confirm exit code `0`: zero JS syntax errors, zero missing IDs, 100% annotation highlight/formula/glossary matches, zero missing local assets, zero CDN/module tags, `.code-line` non-flex guard, `.rn-nowrap` single-line guard, and zero rigor flags.
 3. **Headless Chrome CDP / Browser QA**: Inspect rendered pages at `1440×940` and `780×940` verifying zero console/runtime errors, all vendored fonts loaded, zero `.katex-error`, `scrollWidth <= innerWidth`, working theme switching, working PPT SVG/PNG export, working Scrollama sticky pinning, and crisp visual spacing via screenshots.

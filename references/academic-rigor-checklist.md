@@ -24,3 +24,8 @@ Never present pedagogical analogies, empirical benchmarks, or coined intuitions 
 
 6. **Canonical PPT-Ready Model Architecture Diagrams**
    - Replace ad-hoc hand-coded boxes with publication-grade nested enclosures (`renderCanonicalArchDiagram`), inline mathematical equations (`softmax(QK^T/sqrt(d))V`), zoomed heatmap/sub-panel insets with explicit colorbars, pure `#FFFFFF` vector plates, and one-click `exportSvgForPpt` SVG / 300-DPI PNG slide export.
+
+7. **First-Mention Self-Containment, Experimental Protocol Brief & Cross-Background Accessibility**
+   - **Zero Parachuted Jargon or Unexplained Experiments**: Audit every domain acronym, baseline method, dataset, metric, and ablation variant — each MUST be explained in plain language on its **first appearance** (what it is, what it does/measures, why it is included).
+   - **Declare Experimental Items Before Plotting**: Verify every experimental/evaluation section places a `.swiss-exp-brief` declaration **before** charts, tables, or interactive benchmarks, explicitly naming all tasks, baselines, controlled settings, and metrics with direction arrows (`↑ 越高越好` / `↓ 越低越好`) and units.
+   - **Cross-Section Memory Aid & Beginner Lifelines**: Confirm `§00` `<details class="swiss-prereq">` sits collapsed between Hero and `§01`, repeat mentions of experimental items/unfamiliar terms in later sections attach `.term-gloss` hover popovers (`initGlossary`), and `plain` ("说人话") annotations make up `>= 25%` of inline marginalia.

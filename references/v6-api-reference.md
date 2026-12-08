@@ -1,4 +1,4 @@
-# Swiss-Distill v6.5 API & Offline Boilerplate Reference
+# Swiss-Distill v6.6 API & Offline Boilerplate Reference
 
 Use this reference whenever generating a new interactive technical lesson or multi-module course from `swiss-interactive-courseware`.
 
@@ -93,6 +93,53 @@ Copy `./resources/swiss-system.css`, `./resources/pedagogy-engine.js`, and the e
 - Use `.swiss-theorem` (`PROPOSITION`, `PROPERTY`, `LEMMA`, `BOUND`) + `ul.dense-bullets` to structure derivations rigorously without nested white rounded boxes.
 - Any inline RoughNotation `circle` or `box` MUST wrap its text in `<span class="rn rn-nowrap" id="rn-id">short text</span>` so line-wrapping never creates an oversized multi-line oval.
 
+### 3.1 v6.6 Dual-Layer Scaffolding (`§00` Prereq Primer + `.swiss-exp-brief` + `.term-gloss`)
+
+Place `<details class="swiss-prereq">` directly before `§01`, `<div class="swiss-exp-brief">` directly before any experiment chart/table, and wrap repeat or domain-specific terms in `.term-gloss`:
+
+```html
+<!-- 1. Collapsible §00 Prerequisite & Notation Primer (collapsed by default) -->
+<details class="swiss-prereq" id="sec-prereq">
+  <summary>
+    <span class="prereq-summary-main">
+      <span class="prereq-eyebrow">§00 · PRE-FLIGHT PRIMER</span>
+      <span class="prereq-title">前置基础与符号速查（选读）</span>
+      <span class="prereq-sub">已熟悉可跳过；点击 1 分钟建立核心直觉</span>
+    </span>
+    <span class="prereq-toggle-hint" aria-hidden="true"></span>
+  </summary>
+  <div class="swiss-prereq-body">
+    <div class="swiss-prereq-grid">
+      <div class="prereq-item">
+        <div class="prereq-item-term">HBM vs. SRAM</div>
+        <p class="prereq-item-desc">主显存容量大但带宽慢，片上 SRAM 极快但只有百 KB 级；减少搬运是加速关键。</p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<!-- 2. Upfront Experimental Protocol Brief (declare ALL items BEFORE figures/tables) -->
+<div class="swiss-exp-brief" id="exp-protocol-brief">
+  <div class="exp-brief-head">
+    <span class="exp-brief-eyebrow">EXPERIMENT PROTOCOL BRIEF · 实验设定与评测项总览</span>
+    <h3 class="exp-brief-title">以下实验重点对比四项设定（先看规则再读图）</h3>
+    <p class="exp-brief-scope">统一硬件平台、序列长度范围与误差容忍度说明……</p>
+  </div>
+  <div class="exp-brief-grid">
+    <div class="exp-brief-item">
+      <div class="exp-brief-item-head">
+        <span class="exp-item-name">TFLOP/s 有效算力</span>
+        <span class="exp-item-tag">评价指标 ↑</span>
+      </div>
+      <p class="exp-item-desc">实际达成矩阵运算吞吐（越高越好），用来区分算力受限与访存受限。</p>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Inline Glossary Span (also reuse on repeat mentions in later sections) -->
+<p>在后续对比中，<span class="term-gloss" data-term="TFLOP/s">有效算力</span>显著提升……</p>
+```
+
 ---
 
 ## 4. `window.SwissPedagogy` Engine Reference
@@ -107,6 +154,9 @@ Copy `./resources/swiss-system.css`, `./resources/pedagogy-engine.js`, and the e
 - **Real Monograph Rule**: Never embed the large 5-card `#specimen-theme-gallery` inside a real paper study monograph; let readers switch themes via the topbar 5-dot switcher and optical textures via the hero pills.
 - `initProgressBar(selector)`: Drives top hairline `.swiss-progress-bar` `scaleX`.
 - `initCitations()`: Hydrates `.cite[data-ref]` hover popovers from `<li id="ref-<id>">`.
+- `initGlossary(entries)`:
+  - Hydrates all `<span class="term-gloss" data-term="KEY">...</span>` spans (or inline `data-plain` / `data-role` / `data-example` / `data-cat` attributes) with a viewport-clamped floating card (`position: fixed`), keyboard (`Tab` + `Enter`/`Space` + `Escape`) support, and click-to-pin toggle.
+  - `entries` shape: `{ "KEY": { title, cat, plain, role, example } }` (or compact `"KEY": "一句话解释"`). Additive across multiple calls; run alongside `initCitations()` **after** `renderMath` and `initAnnotations`.
 
 ### Typography Motion & Hand-Drawn Emphasis
 - `createRollingNumber(targetEl, initialStr)`: Number-Flow vertical digit roller (`api.set(nextStr)`).

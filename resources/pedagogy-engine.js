@@ -2402,6 +2402,203 @@
     });
   }
 
+  /* --------------------------------------------------------------------------
+     9b. Inline Glossary Hover/Click Popover (.term-gloss + initGlossary)
+     -------------------------------------------------------------------------- */
+  const glossaryDict = Object.create(null);
+  let glossPopEl = null;
+  let glossActiveTrigger = null;
+  let glossPinnedTrigger = null;
+  let glossHideTimer = null;
+  let glossGlobalBound = false;
+
+  function ensureGlossaryPopover() {
+    if (!glossPopEl) {
+      glossPopEl = document.createElement("div");
+      glossPopEl.className = "swiss-gloss-popover";
+      glossPopEl.setAttribute("role", "tooltip");
+      glossPopEl.hidden = true;
+      document.body.appendChild(glossPopEl);
+
+      glossPopEl.addEventListener("mouseenter", () => {
+        clearTimeout(glossHideTimer);
+      });
+      glossPopEl.addEventListener("mouseleave", () => {
+        if (!glossPinnedTrigger) scheduleGlossaryHide();
+      });
+    }
+
+    if (!glossGlobalBound) {
+      glossGlobalBound = true;
+      document.addEventListener("click", (evt) => {
+        if (!glossActiveTrigger && !glossPinnedTrigger) return;
+        const target = evt.target;
+        if (glossPopEl && glossPopEl.contains(target)) return;
+        if (target && target.closest && target.closest(".term-gloss") === glossPinnedTrigger) return;
+        if (target && target.closest && target.closest(".term-gloss") === glossActiveTrigger) return;
+        hideGlossaryPopover();
+      });
+      document.addEventListener("keydown", (evt) => {
+        if (evt.key === "Escape") hideGlossaryPopover();
+      });
+      window.addEventListener("scroll", hideGlossaryPopover, { passive: true });
+      window.addEventListener("resize", hideGlossaryPopover, { passive: true });
+    }
+    return glossPopEl;
+  }
+
+  function hideGlossaryPopover() {
+    clearTimeout(glossHideTimer);
+    if (glossActiveTrigger) {
+      glossActiveTrigger.setAttribute("aria-expanded", "false");
+    }
+    if (glossPinnedTrigger) {
+      glossPinnedTrigger.setAttribute("aria-expanded", "false");
+    }
+    glossActiveTrigger = null;
+    glossPinnedTrigger = null;
+    if (glossPopEl) {
+      glossPopEl.hidden = true;
+      glossPopEl.style.visibility = "";
+    }
+  }
+
+  function scheduleGlossaryHide() {
+    clearTimeout(glossHideTimer);
+    glossHideTimer = setTimeout(() => {
+      if (!glossPinnedTrigger) hideGlossaryPopover();
+    }, 140);
+  }
+
+  function resolveGlossaryEntry(el) {
+    const key = el.dataset.term || "";
+    const dictRaw = key && Object.prototype.hasOwnProperty.call(glossaryDict, key) ? glossaryDict[key] : null;
+    const dictEntry = typeof dictRaw === "string" ? { plain: dictRaw } : dictRaw;
+    const inlinePlain = el.dataset.plain || "";
+    const plain = (dictEntry && dictEntry.plain) || inlinePlain;
+    if (!plain) return null;
+    return {
+      title: el.dataset.title || (dictEntry && dictEntry.title) || key || (el.textContent || "").trim(),
+      cat: el.dataset.cat || (dictEntry && dictEntry.cat) || "",
+      plain,
+      role: el.dataset.role || (dictEntry && dictEntry.role) || "",
+      example: el.dataset.example || (dictEntry && dictEntry.example) || ""
+    };
+  }
+
+  function showGlossaryPopover(el, entry, pin) {
+    const pop = ensureGlossaryPopover();
+    clearTimeout(glossHideTimer);
+    if (glossActiveTrigger && glossActiveTrigger !== el) {
+      glossActiveTrigger.setAttribute("aria-expanded", "false");
+    }
+    if (glossPinnedTrigger && glossPinnedTrigger !== el) {
+      glossPinnedTrigger.setAttribute("aria-expanded", "false");
+      if (!pin) glossPinnedTrigger = null;
+    }
+
+    const catHtml = entry.cat ? `<span class="gloss-cat">${escapeHtml(String(entry.cat))}</span>` : "";
+    const roleHtml = entry.role
+      ? `<p class="gloss-role"><span class="gloss-k">本文角色</span>${escapeHtml(String(entry.role))}</p>`
+      : "";
+    const exampleHtml = entry.example
+      ? `<p class="gloss-example"><span class="gloss-k">直觉举例</span>${escapeHtml(String(entry.example))}</p>`
+      : "";
+
+    pop.innerHTML = `
+      <div class="gloss-head">
+        <strong class="gloss-term">${escapeHtml(String(entry.title || ""))}</strong>
+        ${catHtml}
+      </div>
+      <p class="gloss-plain">${escapeHtml(String(entry.plain))}</p>
+      ${roleHtml}
+      ${exampleHtml}
+    `;
+
+    pop.hidden = false;
+    pop.style.visibility = "hidden";
+    pop.style.left = "12px";
+    pop.style.top = "12px";
+
+    const rect = el.getBoundingClientRect();
+    const popW = pop.offsetWidth || 320;
+    const popH = pop.offsetHeight || 120;
+    const vw = window.innerWidth || document.documentElement.clientWidth || 1024;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 768;
+
+    const rawLeft = rect.left + rect.width / 2 - popW / 2;
+    const clampedLeft = Math.max(12, Math.min(vw - popW - 12, rawLeft));
+
+    let rawTop = rect.top - popH - 10;
+    if (rawTop < 12) {
+      rawTop = rect.bottom + 10;
+    }
+    const clampedTop = Math.max(12, Math.min(vh - popH - 12, rawTop));
+
+    pop.style.left = `${Math.round(clampedLeft)}px`;
+    pop.style.top = `${Math.round(clampedTop)}px`;
+    pop.style.visibility = "visible";
+
+    glossActiveTrigger = el;
+    if (pin) glossPinnedTrigger = el;
+    el.setAttribute("aria-expanded", "true");
+  }
+
+  function initGlossary(entries) {
+    if (entries && typeof entries === "object") {
+      Object.assign(glossaryDict, entries);
+    }
+    let count = 0;
+    document.querySelectorAll(".term-gloss").forEach((el) => {
+      const entry = resolveGlossaryEntry(el);
+      if (!entry) return;
+      count += 1;
+      if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+      el.setAttribute("role", "button");
+      if (!el.hasAttribute("aria-expanded")) el.setAttribute("aria-expanded", "false");
+      if (el.dataset.glossBound === "1") return;
+      el.dataset.glossBound = "1";
+
+      el.addEventListener("mouseenter", () => {
+        if (glossPinnedTrigger && glossPinnedTrigger !== el) return;
+        const resolved = resolveGlossaryEntry(el);
+        if (resolved) showGlossaryPopover(el, resolved, false);
+      });
+      el.addEventListener("focus", () => {
+        if (glossPinnedTrigger && glossPinnedTrigger !== el) return;
+        const resolved = resolveGlossaryEntry(el);
+        if (resolved) showGlossaryPopover(el, resolved, false);
+      });
+      el.addEventListener("mouseleave", () => {
+        if (glossPinnedTrigger !== el) scheduleGlossaryHide();
+      });
+      el.addEventListener("blur", () => {
+        if (glossPinnedTrigger !== el) scheduleGlossaryHide();
+      });
+      el.addEventListener("click", (evt) => {
+        evt.stopPropagation();
+        if (glossPinnedTrigger === el) {
+          hideGlossaryPopover();
+          return;
+        }
+        const resolved = resolveGlossaryEntry(el);
+        if (resolved) showGlossaryPopover(el, resolved, true);
+      });
+      el.addEventListener("keydown", (evt) => {
+        if (evt.key === "Enter" || evt.key === " ") {
+          evt.preventDefault();
+          if (glossPinnedTrigger === el) {
+            hideGlossaryPopover();
+          } else {
+            const resolved = resolveGlossaryEntry(el);
+            if (resolved) showGlossaryPopover(el, resolved, true);
+          }
+        }
+      });
+    });
+    return { count, dict: glossaryDict };
+  }
+
   function createRollingNumber(targetEl, initialStr) {
     const el = resolveMount(targetEl);
     if (!el) return { set: () => {} };
@@ -4599,6 +4796,7 @@
     fmtFlops,
     initProgressBar,
     initCitations,
+    initGlossary,
     createRollingNumber,
     initRoughMarks,
     renderFlowArcStage,

@@ -3687,7 +3687,7 @@ html[data-tex="fine-grid"] {
   --engrave-size: 14px 14px;
 }
 
-:where(.swiss-section-head, .swiss-theorem, .math-block, .swiss-engrave-stage, .swiss-engrave-head, .fw-walkthrough, .fw-formula-stage) {
+:where(.swiss-section-head, .swiss-theorem, .math-block, .swiss-engrave-stage, .swiss-engrave-head, .fw-walkthrough, .fw-formula-stage, .swiss-exp-brief) {
   position: relative;
   isolation: isolate;
 }
@@ -3947,10 +3947,318 @@ html[data-tex="fine-grid"] {
   .math-block,
   .swiss-engrave-stage,
   .swiss-engrave-stage.flash-visual,
-  .fw-walkthrough {
+  .fw-walkthrough,
+  .swiss-exp-brief {
+    padding-inline: 12px;
+  }
+  details.swiss-prereq > summary {
+    padding-inline: 12px;
+  }
+  .swiss-prereq-body {
     padding-inline: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fw-term, .formula-focus-box { transition: none; }
+  .fw-term, .formula-focus-box, .term-gloss { transition: none; }
+}
+
+/* ==========================================================================
+   v6.6 Dual-Layer Scaffolding: Inline Glossary, §00 Prereq & Exp Brief
+   ========================================================================== */
+.term-gloss {
+  border-bottom: 1px dashed var(--accent-primary);
+  padding: 0 1px;
+  cursor: help;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.term-gloss:hover,
+.term-gloss[aria-expanded="true"] {
+  background: var(--accent-soft);
+  border-bottom-style: solid;
+}
+
+.term-gloss:focus-visible {
+  background: var(--accent-soft);
+  border-bottom-style: solid;
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.swiss-gloss-popover {
+  position: fixed;
+  z-index: 920;
+  width: min(328px, calc(100vw - 24px));
+  padding: 11px 13px;
+  background: var(--bg-paper);
+  color: var(--ink-primary);
+  border: 1px solid var(--rule-heavy);
+  border-top: 2.5px solid var(--accent-primary);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 10px 26px rgba(19, 30, 24, 0.12);
+  font-family: var(--font-prose);
+  font-size: 0.84rem;
+  line-height: 1.58;
+}
+
+.swiss-gloss-popover[hidden] {
+  display: none !important;
+}
+
+.swiss-gloss-popover .gloss-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.swiss-gloss-popover .gloss-term {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.swiss-gloss-popover .gloss-cat {
+  flex-shrink: 0;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.swiss-gloss-popover .gloss-plain,
+.swiss-gloss-popover .gloss-role,
+.swiss-gloss-popover .gloss-example {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+
+.swiss-gloss-popover .gloss-role,
+.swiss-gloss-popover .gloss-example {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--rule-light);
+  font-size: 0.8rem;
+}
+
+.swiss-gloss-popover .gloss-k {
+  display: inline-block;
+  margin-right: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 650;
+  color: var(--accent-primary);
+}
+
+/* Collapsible §00 Prerequisite & Notation Primer */
+details.swiss-prereq {
+  margin: 22px 0 28px;
+  border-top: 1px solid var(--rule-heavy);
+  border-bottom: 1px solid var(--rule-medium);
+  position: relative;
+  isolation: isolate;
+}
+
+details.swiss-prereq > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
+  cursor: pointer;
+  background: linear-gradient(180deg, var(--hero-wash-top) 0%, transparent 100%);
+  user-select: none;
+}
+
+details.swiss-prereq > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.swiss-prereq > summary:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: -2px;
+}
+
+.prereq-summary-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  min-width: 0;
+}
+
+.prereq-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent-primary);
+}
+
+.prereq-title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.prereq-sub {
+  font-family: var(--font-prose);
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.prereq-toggle-hint {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  white-space: nowrap;
+}
+
+details.swiss-prereq > summary .prereq-toggle-hint::before {
+  content: "展开速查 ▾";
+}
+
+details.swiss-prereq[open] > summary .prereq-toggle-hint::before {
+  content: "收起 ▴";
+}
+
+details.swiss-prereq[open] > summary {
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.swiss-prereq-body {
+  padding: 14px 16px 16px;
+}
+
+.swiss-prereq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px 20px;
+}
+
+.prereq-item {
+  border-top: 1px solid var(--rule-light);
+  padding-top: 8px;
+}
+
+.prereq-item-term {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-bottom: 4px;
+}
+
+.prereq-item-desc {
+  font-family: var(--font-prose);
+  font-size: 0.87rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+/* Experimental Protocol Brief (.swiss-exp-brief) */
+.swiss-exp-brief {
+  margin: 18px 0 22px;
+  padding: 14px 18px;
+  border-left: 3px solid var(--k);
+  background: linear-gradient(155deg, var(--hero-wash-top) 0%, var(--hero-wash-mid) 40%, transparent 94%);
+}
+
+.swiss-exp-brief::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--engrave-bg);
+  background-size: var(--engrave-size);
+  -webkit-mask-image: linear-gradient(155deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.48) 52%, transparent 95%);
+  mask-image: linear-gradient(155deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.48) 52%, transparent 95%);
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.exp-brief-head {
+  margin-bottom: 10px;
+}
+
+.exp-brief-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--k);
+  margin-bottom: 3px;
+}
+
+.exp-brief-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.exp-brief-scope {
+  margin: 4px 0 0;
+  font-family: var(--font-prose);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.exp-brief-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px 18px;
+}
+
+.exp-brief-item {
+  border-top: 1px solid var(--rule-light);
+  padding-top: 8px;
+}
+
+.exp-brief-item-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.exp-item-name {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.exp-item-tag {
+  flex-shrink: 0;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--accent-soft);
+  color: var(--k);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 650;
+}
+
+.exp-item-desc {
+  margin: 0;
+  font-family: var(--font-prose);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
 }

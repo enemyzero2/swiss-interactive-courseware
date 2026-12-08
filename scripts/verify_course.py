@@ -1,4 +1,4 @@
-"""Automated static & anti-regression verifier for Swiss-Distill v6 Courseware."""
+"""Automated static & anti-regression verifier for Swiss-Distill v6.6 Courseware."""
 import pathlib
 import re
 import subprocess
@@ -42,6 +42,42 @@ def check_rough_nowrap(txt: str, js: str) -> list[str]:
     return missing_nowrap
 
 
+def collect_course_js(root_dir: pathlib.Path, txt: str) -> str:
+    parts = re.findall(r"<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)</script>", txt, re.IGNORECASE)
+    for src in re.findall(r'<script[^>]*\bsrc\s*=\s*["\'](assets/[^"\'#?]+)["\']', txt, re.IGNORECASE):
+        norm = src.replace("\\", "/")
+        if norm.startswith("assets/vendor/") or norm == "assets/pedagogy-engine.js":
+            continue
+        js_path = root_dir / src
+        if js_path.exists():
+            parts.append(js_path.read_text(encoding="utf-8"))
+    return "\n".join(parts)
+
+
+def check_glossary(no_script: str, all_js: str) -> tuple[int, list[str], bool]:
+    gloss_tags = re.findall(r'<[^>]*class\s*=\s*["\'][^"\']*\bterm-gloss\b[^"\']*["\'][^>]*>', no_script, re.IGNORECASE)
+    needed_terms = []
+    seen = set()
+    for tag in gloss_tags:
+        if re.search(r'\bdata-plain\s*=\s*["\'][^"\']+["\']', tag, re.IGNORECASE):
+            continue
+        m = re.search(r'\bdata-term\s*=\s*["\']([^"\']+)["\']', tag, re.IGNORECASE)
+        if m:
+            key = m.group(1)
+            if key not in seen:
+                seen.add(key)
+                needed_terms.append(key)
+
+    missing_terms = []
+    for key in needed_terms:
+        key_pat = rf'(?:["\']{re.escape(key)}["\']|\b{re.escape(key)})\s*:'
+        if not re.search(key_pat, all_js):
+            missing_terms.append(key)
+
+    missing_init = bool(needed_terms) and ("initGlossary(" not in all_js)
+    return len(gloss_tags), missing_terms, missing_init
+
+
 def verify_dir(root_dir: pathlib.Path) -> int:
     html_files = sorted(root_dir.glob("*.html"))
     if not html_files:
@@ -74,8 +110,9 @@ def verify_dir(root_dir: pathlib.Path) -> int:
         missing_ids = sorted(refs - ids - {"swiss-topbar-mount", "global-quiz-pill", "global-anno-toggle"})
 
         no_script = re.sub(r"<script[\s\S]*?</script>", "", txt)
-        hl_texts = re.findall(r'highlightText:\s*"([^"]+)"', js)
-        eq_matches = re.findall(r'headerMatch:\s*"([^"]+)"', js)
+        all_js = collect_course_js(root_dir, txt)
+        hl_texts = re.findall(r'highlightText:\s*"([^"]+)"', all_js)
+        eq_matches = re.findall(r'headerMatch:\s*"([^"]+)"', all_js)
         missing_hl = [h for h in hl_texts if h not in no_script]
         missing_eq = [e for e in eq_matches if e not in no_script]
         rigor_hits = RIGOR_PATTERN.findall(no_script)
@@ -84,7 +121,12 @@ def verify_dir(root_dir: pathlib.Path) -> int:
         esm_hits = MODULE_SCRIPT_PATTERN.findall(txt)
         asset_refs = sorted(set(ASSET_REF_PATTERN.findall(txt)))
         missing_assets = [a for a in asset_refs if not (root_dir / a).exists()]
-        missing_nowrap = check_rough_nowrap(no_script, js)
+        missing_nowrap = check_rough_nowrap(no_script, all_js)
+        gloss_total, missing_gloss, missing_init_gloss = check_glossary(no_script, all_js)
+
+        anno_types = re.findall(r'\btype\s*:\s*["\'](plain|why|derive|example|link|pitfall)["\']', all_js)
+        plain_count = sum(1 for t in anno_types if t == "plain")
+        plain_ratio = (plain_count / len(anno_types)) if anno_types else 1.0
 
         page_fail = (
             (res.returncode != 0)
@@ -95,13 +137,15 @@ def verify_dir(root_dir: pathlib.Path) -> int:
             or bool(esm_hits)
             or bool(missing_assets)
             or bool(missing_nowrap)
+            or bool(missing_gloss)
+            or missing_init_gloss
         )
         status = "PASS" if (not page_fail and not rigor_hits) else ("WARN" if not page_fail else "FAIL")
         print(
             f"[{status}] {p.name:28s} | JS={res.returncode==0} | miss_id={len(missing_ids)} "
             f"| hl={len(hl_texts)}(miss={len(missing_hl)}) | eq={len(eq_matches)}(miss={len(missing_eq)}) "
-            f"| assets_miss={len(missing_assets)} | cdn={len(cdn_hits)} | esm={len(esm_hits)} "
-            f"| rn_nowrap_miss={len(missing_nowrap)} | rigor={len(rigor_hits)}"
+            f"| gloss={gloss_total}(miss={len(missing_gloss)}) | assets_miss={len(missing_assets)} "
+            f"| cdn={len(cdn_hits)} | esm={len(esm_hits)} | rn_nowrap_miss={len(missing_nowrap)} | rigor={len(rigor_hits)}"
         )
         if res.returncode != 0:
             print("  JS_ERR:", res.stderr.strip())
@@ -111,6 +155,10 @@ def verify_dir(root_dir: pathlib.Path) -> int:
             print("  MISSING_HL:", missing_hl)
         if missing_eq:
             print("  MISSING_EQ:", missing_eq)
+        if missing_gloss:
+            print("  MISSING_GLOSS (data-term missing in JS glossary dict):", missing_gloss)
+        if missing_init_gloss:
+            print("  MISSING_INIT_GLOSSARY: .term-gloss[data-term] used without calling initGlossary(...)")
         if missing_assets:
             print("  MISSING_ASSETS:", missing_assets)
         if cdn_hits:
@@ -121,6 +169,11 @@ def verify_dir(root_dir: pathlib.Path) -> int:
             print("  RN_MISSING_NOWRAP (wrap circle/box span in .rn-nowrap):", missing_nowrap)
         if rigor_hits:
             print("  RIGOR_FLAGS (audit against references/academic-rigor-checklist.md):", rigor_hits)
+        if len(anno_types) >= 8 and plain_ratio < 0.20:
+            print(
+                f"  [INFO] plain ('说人话') annotations = {plain_count}/{len(anno_types)} "
+                f"({plain_ratio:.0%}); v6.6 recommends >= 25% for cross-background accessibility."
+            )
 
         if page_fail or rigor_hits:
             failed = True
