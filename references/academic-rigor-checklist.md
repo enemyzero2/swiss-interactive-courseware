@@ -22,8 +22,8 @@ Never present pedagogical analogies, empirical benchmarks, or coined intuitions 
    - **Never force Three.js 3D onto 2D problems**: Input-to-head splits (`MHA` / `GQA` / `MQA`), token pipelines, attention score matrices, and memory allocators belong in animated **2D SVG flows** (`renderMultiHead2DFlow`, `renderBezierMapper`, `renderFlowArcStage`), where labels are crisp and broadcast ratios are legible at a glance.
    - **Reserve Three.js strictly for genuine 3D objects**: Use `createThreeStage` only when the third spatial axis carries indispensable mathematical meaning that flattens ambiguously in 2D — e.g., **multi-frequency RoPE phase helices `(Re, Freq Band i, Im)`**, **3D non-convex loss saddle landscapes**, or spatial 3D graph embeddings.
 
-6. **Canonical PPT-Ready Model Architecture Diagrams**
-   - Replace ad-hoc hand-coded boxes with publication-grade nested enclosures (`renderCanonicalArchDiagram`), inline mathematical equations (`softmax(QK^T/sqrt(d))V`), zoomed heatmap/sub-panel insets with explicit colorbars, pure `#FFFFFF` vector plates, and one-click `exportSvgForPpt` SVG / 300-DPI PNG slide export.
+6. **Canonical PPT-Ready Living Architecture Diagrams (`living-architecture-spec.md`)**
+   - Enforce publication ink authority (`1.7–2.1px` dark outlines + filled triangular arrowheads), 3-tier nested enclosures with 100% opaque atomic pills, zero line-through-box or crossing spaghetti wires, calibrated axes on runtime comparisons, zero raw ASCII subscripts (`_t`, `^{KV}`) in SVG `<text>`, and clean white-plate `exportPlate` / `exportSvgForPpt` PPT export.
 
 7. **First-Mention Self-Containment, Experimental Protocol Brief & Cross-Background Accessibility**
    - **Zero Parachuted Jargon or Unexplained Experiments**: Audit every domain acronym, baseline method, dataset, metric, and ablation variant — each MUST be explained in plain language on its **first appearance** (what it is, what it does/measures, why it is included).

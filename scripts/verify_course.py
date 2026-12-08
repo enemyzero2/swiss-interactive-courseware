@@ -1,4 +1,4 @@
-"""Automated static & anti-regression verifier for Swiss-Distill v6.6 Courseware."""
+"""Automated static & anti-regression verifier for Swiss-Distill v7.0 Courseware."""
 import pathlib
 import re
 import subprocess
@@ -17,11 +17,12 @@ ASSET_REF_PATTERN = re.compile(r'(?:href|src)\s*=\s*["\'](assets/[^"\'#?]+)', re
 
 def check_shared_assets(root_dir: pathlib.Path) -> list[str]:
     issues = []
-    engine_js = root_dir / "assets" / "pedagogy-engine.js"
-    if engine_js.exists():
-        res = subprocess.run(["node", "--check", str(engine_js)], capture_output=True, text=True)
-        if res.returncode != 0:
-            issues.append(f"assets/pedagogy-engine.js syntax error: {res.stderr.strip()}")
+    for js_name in ("pedagogy-engine.js", "living-arch-engine.js"):
+        engine_js = root_dir / "assets" / js_name
+        if engine_js.exists():
+            res = subprocess.run(["node", "--check", str(engine_js)], capture_output=True, text=True)
+            if res.returncode != 0:
+                issues.append(f"assets/{js_name} syntax error: {res.stderr.strip()}")
     css_file = root_dir / "assets" / "swiss-system.css"
     if css_file.exists():
         css_txt = css_file.read_text(encoding="utf-8")

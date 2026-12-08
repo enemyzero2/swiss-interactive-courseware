@@ -1,4 +1,4 @@
-# Swiss-Distill v6.6 — 交互式硬核论文研读与技术教案生成 Skill
+# Swiss-Distill v7.0 — 交互式硬核论文研读与技术教案生成 Skill
 
 > **把枯燥难懂的顶会论文与数学推导，一键变成可交互、可拖拽、可导出 PPT 矢量图、100% 离线打开的瑞士主义交互式精读专著。**
 >
@@ -8,18 +8,18 @@
 
 ## 核心特性 Highlights
 
-1. **双层友好阅读体系与术语防迷路（`§00` 速查 + 实验先立靶子 + 行内术语浮卡）**
+1. **活起来的顶刊模型架构图 × 无边框羽化悬浮透镜（Living Publication Plates & Hover Lens）**
+   - 严格遵循 **顶刊制图六大法则**（[living-architecture-spec.md](references/living-architecture-spec.md)）：`1.7–2.1px` 深墨权威线与实心箭头、Raschka 三层嵌套与 100% 不透明算子胶囊、**零连线穿盒 / 零 MoE 交叉乱线**、外围工程维度引线、三类旗舰版式（`DeepSeek-V3 三级放大蓝图` / `FlashAttention 三联复合图` / `Transformer Explainer 流体丝带热力阵`）。
+   - **无边框羽化矿物洗染透镜（`.living-lens`）**：零矩形硬边框，采用 `98%` 矿物纸核 + `12px` 背景模糊 + 外周 `20px` 羽化渐隐 + 跟随全局 `Fluted / Halftone / Engraving / Fine Grid` 光学纹理同步；悬停任意组件平滑淡入展示 KaTeX 公式、张量维度跃迁链、白话数据变化与 5 类内置微图表（支持点击锁定、因果路径聚光与一键导出纯白底 PPT SVG / 3× PNG）。
+
+2. **双层友好阅读体系与术语防迷路（`§00` 速查 + 实验先立靶子 + 行内术语浮卡）**
    - **默认折叠 `§00 前置概念与符号速查`（`<details class="swiss-prereq">`）**：高手一眼跳过零冗余，基础较弱或跨方向读者点开 1 分钟补齐前置门槛。
    - **首次出现必声明 + 实验设定总览（`.swiss-exp-brief`）**：所有数据集、基线、对比项目与指标方向（`↑` / `↓`）在放图表之前一次性交代清楚；重复提及之处全部附带 `.term-gloss` **行内悬停解释浮卡**（`initGlossary`），读到后文绝不模糊。
    - **教师批注下限配额**：全篇 `plain`（「说人话」）批注占内联批注总数的 `>= 25%`，可直接按「说人话 / 必须掌握」筛选精读。
 
-2. **全篇羽化矿物纸面与光学雕版纹理（Global Tactile Engraving × 5 Palettes）**
+3. **全篇羽化矿物纸面与光学雕版纹理（Global Tactile Engraving × 5 Palettes）**
    - 内置 5 套自然矿物色系（**Moss Light 苔藓晨光**、**Harbor Dawn 港湾微曦**、**Sage Horizon 鼠尾青岚**、**Kelp Forest 深林海藻**、**Yuzu Grove 青柚林间**）与 4 种可切换光学微纹理（`Fluted 长虹纹` / `Halftone 网点` / `Engraving 雕版线` / `Fine Grid 细网格`）。
    - 告别生硬的黑色切块与套娃圆角白盒子：封面、章节标题、命题框（`.swiss-theorem`）、重点公式（`.math-block`）与交互舞台顶栏全部采用 **羽化矿物淡彩 + 微纹理洗染** 自然融入温润纸面。
-
-3. **顶刊高密架构规范图 · 一键导出 PPT（Canonical PPT-Ready Plates）**
-   - 拒绝简陋的三方框示意图：`renderCanonicalArchDiagram` 严格按照顶刊嵌套围栏、内部方程、放大热力图 Inset（含数值权重与 Colorbar）和定量复杂度对照表排版。
-   - 支持 **一键导出纯白底可编辑 SVG 矢量** 与 **3× 300 DPI 高清 PNG**（`SwissPedagogy.exportSvgForPpt`），可直接拖入 PPT 组会汇报。
 
 4. **Scrollama 交互式 LaTeX 公式聚光精读（Elastic LaTeX Spotlight）**
    - 原生提供 `SwissPedagogy.renderFormulaWalkthrough` 组件：基于 KaTeX `\htmlClass` 与弹性平滑追踪聚焦框（`.formula-focus-box`），向下滚动分步解析或点击公式任意项，聚光框立即丝滑滑移锁定目标子公式，联动 `Shape/Range` 徽章与「说人话」直觉拆解。
@@ -49,9 +49,13 @@
 | :---: | :---: |
 | ![Interactive LaTeX Formula Walkthrough](docs/previews/03-latex-formula-walkthrough.png) | ![Genuine 3D Safe-Softmax Manifold](docs/previews/04-3d-manifold.png) |
 
-| 浅纸面同步代码—张量步进演练 |
-| :---: |
-| ![Light Code-Tensor Walkthrough](docs/previews/05-code-tensor-walkthrough.png) |
+| 顶刊嵌套蓝图 · DeepSeek-V3 动效与外围批注 | 无边框羽化矿物悬浮透镜（SwiGLU 实时拆解） |
+| :---: | :---: |
+| ![Living DeepSeek-V3 Publication Plate](docs/previews/06-living-arch-deepseek.png) | ![Borderless Feathered Mineral-Wash Hover Lens](docs/previews/07-living-arch-hover-lens.png) |
+
+| FlashAttention 三联动态架构（金字塔 × 分块 × 耗时柱图） | 浅纸面同步代码—张量步进演练 |
+| :---: | :---: |
+| ![Living FlashAttention 3-Column Composite](docs/previews/08-living-arch-flash.png) | ![Light Code-Tensor Walkthrough](docs/previews/05-code-tensor-walkthrough.png) |
 
 ---
 
@@ -59,13 +63,16 @@
 
 ```text
 swiss-interactive-courseware/
-├── SKILL.md                             # Swiss-Distill v6.6 核心工作流与双层引导铁律
+├── SKILL.md                             # Swiss-Distill v7.0 核心工作流与设计铁律
 ├── references/
-│   ├── v6-api-reference.md              # 100% 离线 HTML 模板与 window.SwissPedagogy API 手册
+│   ├── living-architecture-spec.md      # 顶刊动态架构图六大制图法则与无边框羽化浮层规范
+│   ├── v6-api-reference.md              # 100% 离线 HTML 模板、SwissPedagogy 与 LivingArchEngine 手册
 │   └── academic-rigor-checklist.md      # 学术严谨性自查清单（禁止自造伪定理 / 严明浮点边界）
 ├── resources/
 │   ├── swiss-system.css                 # 5 套矿物主题 + 全局光学雕版 + 完整组件样式
+│   ├── living-arch.css                  # 动态顶刊架构图 + 无边框羽化悬浮透镜样式
 │   ├── pedagogy-engine.js               # 共享教案、公式聚光、PPT导出、Three.js、批注与测验引擎
+│   ├── living-arch-engine.js            # 物理平滑动态架构图与多态微图表悬浮透镜引擎
 │   └── vendor/                          # 136 个 100% 离线字体与前端库（KaTeX / Three / Scrollama）
 ├── scripts/
 │   └── verify_course.py                 # 自动化反回归 & 学术严谨性静态校验脚本

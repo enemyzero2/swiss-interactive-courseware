@@ -1,4 +1,4 @@
-# Swiss-Distill v6.6 API & Offline Boilerplate Reference
+# Swiss-Distill v7.0 API & Offline Boilerplate Reference
 
 Use this reference whenever generating a new interactive technical lesson or multi-module course from `swiss-interactive-courseware`.
 
@@ -6,7 +6,7 @@ Use this reference whenever generating a new interactive technical lesson or mul
 
 ## 1. 100% Offline `file://` Head & Script Boilerplate
 
-Copy `./resources/swiss-system.css`, `./resources/pedagogy-engine.js`, and the entire `./resources/vendor/` folder into `<course>/assets/`. Zero external CDN URLs or `<script type="module">` tags are permitted.
+Copy `./resources/swiss-system.css`, `./resources/living-arch.css`, `./resources/pedagogy-engine.js`, `./resources/living-arch-engine.js`, and the entire `./resources/vendor/` folder into `<course>/assets/`. Zero external CDN URLs or `<script type="module">` tags are permitted.
 
 ```html
 <!DOCTYPE html>
@@ -20,6 +20,7 @@ Copy `./resources/swiss-system.css`, `./resources/pedagogy-engine.js`, and the e
   <link rel="stylesheet" href="assets/vendor/lxgw/lxgwwenkaiscreen.css">
   <link rel="stylesheet" href="assets/vendor/katex.min.css">
   <link rel="stylesheet" href="assets/swiss-system.css">
+  <link rel="stylesheet" href="assets/living-arch.css">
 </head>
 <body>
   <div id="swiss-topbar-mount"></div>
@@ -34,6 +35,7 @@ Copy `./resources/swiss-system.css`, `./resources/pedagogy-engine.js`, and the e
   <script src="assets/vendor/scrollama.min.js"></script>
   <script src="assets/vendor/three.min.js"></script>
   <script src="assets/pedagogy-engine.js"></script>
+  <script src="assets/living-arch-engine.js"></script>
 </body>
 </html>
 ```
@@ -166,7 +168,19 @@ Place `<details class="swiss-prereq">` directly before `§01`, `<div class="swis
   - `config`: `{ eyebrow, title, subtitle, playBtn, pauseBtn, latex, steps: [{ stepLabel, title, targets: ["fw-t0"], shapeBadge, rangeBadge, intuition, body }] }`.
   - Automatically dims inactive `.fw-term` groups, binds click-to-jump on every rendered `.fw-term` inside KaTeX, re-aligns via `ResizeObserver` & `document.fonts.ready`, and pairs scrolling `.fw-step-card` blocks beside the sticky `.fw-sticky-plate` (`top: 72px`).
 
-### Pedagogical Motion & Canonical Diagram Primitives
+### Living Publication Architecture Plates (`window.LivingArchEngine`)
+- Follow [living-architecture-spec.md](./living-architecture-spec.md) for the Six Publication Ink & Living-Motion Laws and separate Chinese copy dictionary (`window.<TOPIC>_COPY`).
+- `LivingArchEngine.createPlate(mountEl, copyObj, plateKey, opts)`:
+  - Builds responsive `viewBox` SVG stage (`opts` optional: `{ width, height }`, defaulting to `1120×510` or `1160×640` for `deepseek`), Play/Pause/Step buttons, clean white-background PPT SVG / 3× PNG export (`exportPlate`), causal path spotlighting, moving signal pulses, and global `.living-lens` borderless feathered mineral-wash + optical-engraving hover sheets (`98%` paper core, `border: none`, smooth `opacity/transform/filter` fade, click-to-pin, `Escape` dismiss).
+  - Each `[data-node]` reads `copy[plateKey].nodes[nodeKey]` containing `{ title, badge, location, shapes, latex, whatChanged, microVisual }` where `microVisual.type` is `"metrics"`, `"ratio"` (prefer `summaryNote`), `"vector"`, `"bars"`, or `"matrix"`.
+- Helpers & Flagship Reference Plates exported on `window.LivingArchEngine`:
+  - `box(g, x, y, w, h, label, fill, size, foreground)` — 100% opaque publication operator pill with crisp `1.8px` dark stroke.
+  - `microChart(parent, data)` / `exportPlate(drawing, filename, format)`.
+  - `renderDeepSeekLivingPlate(mountEl, copy)` — Raschka 3-tier nested backbone + `SwiGLU` / `DeepSeekMoE` / `MLA` triple dotted zoom chambers.
+  - `renderFlashAttnLivingPlate(mountEl, copy)` — 3-column hardware pyramid × tiling compute loop × calibrated `Time (ms)` runtime bar chart.
+  - `renderRibbonExplainerPlate(mountEl, copy)` — Bezier `Q/K/V` token ribbons × head-interpolating causal dot-matrix × Top-k probability bars.
+
+### Pedagogical Motion & Legacy Diagram Primitives
 - `renderFlowArcStage(mountEl, config)`: Frame-0 populated autoregressive attention arcs + packet pulse (`tokens`, `promptCount`, `initialIdx`, `salient`, `keyLabel`, `valueLabel`, `captionHtml`).
 - `renderCanonicalArchDiagram(mountEl, config)`: Publication-grade white-plate architecture diagrams with preset switcher (`"decoder"`, `"vaswani"`, `"cnn"`), zoomed heatmap inset, node inspection, and **SVG / 3× 300-DPI PNG PPT export**.
 - `exportSvgForPpt(svgEl, filenameBase, format)`: Direct client-side `.svg` (`"svg"`) or 3× `.png` (`"png"`) exporter for any inline vector diagram.

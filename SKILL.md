@@ -1,21 +1,21 @@
 ---
 name: swiss-interactive-courseware
 description: >-
-  Build rigorous, 100% offline, Swiss-Distill v6.6 interactive technical lessons
-  and visual monographs: dual-layer progressive scaffolding (collapsible §00
-  primer, upfront experimental protocol briefs, and .term-gloss inline hover
-  glossary), feathered mineral-wash hero headers with page-wide tactile
-  engraving emphasis, Google Latin + LXGW WenKai typography, dense
-  PPT-exportable canonical SVG architecture plates with numeric heatmap insets,
-  fluid kinetic 2D pedagogical motion primitives, Scrollama sticky matrices &
-  elastic LaTeX formula walkthrough spotlights, light-paper code-tensor
-  walkthroughs, strictly scoped Three.js 3D manifolds, and a high-density
-  book-margin Teacher Marginalia system. Use when the user asks to create,
-  expand, or refine an interactive technical lesson, courseware, or visual paper
-  monograph.
+  Build rigorous, 100% offline, Swiss-Distill v7.0 interactive technical lessons
+  and visual monographs: publication-grade living model architecture plates with
+  borderless feathered mineral-wash & optical-engraving hover lenses, dual-layer
+  progressive scaffolding (collapsible §00 primer, upfront experimental protocol
+  briefs, and .term-gloss inline hover glossary), feathered mineral-wash hero
+  headers with page-wide tactile engraving emphasis, Google Latin + LXGW WenKai
+  typography, fluid kinetic 2D pedagogical motion primitives, Scrollama sticky
+  matrices & elastic LaTeX formula walkthrough spotlights, light-paper
+  code-tensor walkthroughs, strictly scoped Three.js 3D manifolds, and a
+  high-density book-margin Teacher Marginalia system. Use when the user asks to
+  create, expand, or refine an interactive technical lesson, courseware, or
+  visual paper monograph.
 ---
 
-# Swiss-Distill v6.6 Interactive Courseware Workflow
+# Swiss-Distill v7.0 Interactive Courseware Workflow
 
 Use this runbook whenever creating or upgrading an interactive technical teaching webpage, study monograph, or multi-module curriculum.
 
@@ -35,11 +35,11 @@ Use this runbook whenever creating or upgrading an interactive technical teachin
 ## 2. Seven-Part Pedagogical Skeleton & Strict Visual Modality Matrix
 Every complete interactive monograph follows a cohesive progressive arc, assigning each concept to its highest-clarity visual modality (never forcing Three.js 3D onto 2D workflows):
 
-| Concept / Teaching Moment | Required Modality | v6.6 Engine API & Container |
+| Concept / Teaching Moment | Required Modality | v7.0 Engine API & Container |
 | --- | --- | --- |
 | Prerequisites, unfamiliar jargon & experimental item definitions | **Dual-Layer Progressive Scaffolding** | `<details class="swiss-prereq">` (`§00` collapsed primer) + `.swiss-exp-brief` (upfront experiment brief) + `.term-gloss` (`initGlossary`) |
 | Live token generation & GPU hierarchy flow (Frame-0 alive!) | **Dense Living Flow Field** | `renderFlowArcStage` or domain equivalent (tiled memory banks, pulsing compute arrays, live utilization gauges, switchable modes) |
-| Model architecture for study & PowerPoint slides | **High-Density Publication Architecture Plate + PPT Export** | `renderCanonicalArchDiagram` + `exportSvgForPpt` (`1040×490` dense nested enclosures, inline equations, numeric heatmap inset, complexity balance box, `.svg` & 3× `.png` export — zero hollow whitespace) |
+| Model architecture for study, hover deep-dive & PowerPoint slides | **Living Publication Architecture Plates + Borderless Hover Lens + PPT Export** | `LivingArchEngine` (`createPlate` / Raschka nested triple-zoom / 3-col hardware composite / Bezier ribbons + `.living-lens` feathered mineral-wash hover sheet + `exportPlate` `.svg` & 3× `.png` export; see [living-architecture-spec.md](./references/living-architecture-spec.md)) |
 | Multi-step algebraic equations & derivations | **Scrollama Interactive LaTeX Formula Walkthrough** | `renderFormulaWalkthrough` (KaTeX `\htmlClass{fw-term fw-t<k>}{...}` + elastic `.formula-focus-box` spotlight + Scrollama narrative & clickable terms) |
 | Rotations, inner products, projections, 2D planes | **Interactive 2D Math Plane** | `renderInteractiveMathPlane` (Pointer-drag handles, synced cosine curve, shift-invariance proof) |
 | Head grouping (`MHA → GQA → MQA`), pipelines, loop/warp partition | **Animated 2D Multi-Head Dataflow** | `renderMultiHead2DFlow` or dual-pane 2D comparison (Glowing packets, live bandwidth savings & `RollingNumber` compression) |
@@ -51,7 +51,7 @@ Every complete interactive monograph follows a cohesive progressive arc, assigni
 | Roofline models, VRAM scaling laws, Pareto frontiers | **Pure-SVG Multi-Panel Scientific Plots** | `.sci-figure` + `renderSciLineChart` / `renderSciBarChart` / `renderSciScatterChart` |
 | **Genuinely 3D abstract math / spatial topology ONLY** | **On-Demand Three.js 3D Stage** | `createThreeStage` (e.g., **3D Multi-Frequency RoPE Phase Helix**, **3D Safe-Softmax FP16 Overflow Surface**, **3D Non-Convex Loss Saddle Landscape** — NEVER plain Q/K/V boxes) |
 
-## 3. Swiss-Distill v6.6 Aesthetic & Anti-Regression Invariants
+## 3. Swiss-Distill v7.0 Aesthetic & Anti-Regression Invariants
 
 ### Visual Craft & Anti-AI-Slop Discipline
 - **Page-Wide Tactile Engraving System (Never Hero-Only)**:
@@ -62,8 +62,9 @@ Every complete interactive monograph follows a cohesive progressive arc, assigni
 - **Seamless Feathered Mineral Hero (Zero Hard Cutout Edges)**:
   - Use `.swiss-hero-feathered` topped by the 4px `.hero-spectrum-bar` and subtle optical texture (`.hero-feathered-tex.tex-fluted/halftone/engraving/fine-grid`) masked with a vertical transparency gradient into `var(--bg-paper)` (`linear-gradient(180deg, var(--hero-wash-top) 0%, var(--hero-wash-mid) 56%, var(--bg-paper) 100%)`).
   - **NEVER** slap an un-feathered dark box directly atop light paper with a harsh horizontal edge.
-- **Dense Interactive & PPT Visual Craft (Zero Sparse Wireframe Boxes)**:
-  - Never ship bare 3-box skeleton diagrams for Hero flows or PPT plates: depict partitioned memory banks, compute systolic/WMMA grids, utilization gauges, numeric heatmap cells, explicit tensor shapes/byte footprints, and complexity balance callouts cleanly without hollow voids.
+- **Publication Ink Authority & Living Architecture Craft (Follow [living-architecture-spec.md](./references/living-architecture-spec.md))**:
+  - **Zero washed-out wireframes or line-through-box defects**: Use confident `1.7–2.1px` dark ink strokes (`#17201B` / `var(--ink-primary)`), filled `<marker>` arrowheads, 3-tier nested Raschka contrast with **100% opaque atomic pills**, orthogonal residual loops terminating strictly at box edges, symmetric non-crossing fan-out/fan-in trees, and real Unicode math glyphs (`cₜᴷⱽ`, `Sᵢⱼ`, `Top-Kᵣ`) in SVG text (never raw ASCII `_t` / `^{KV}`).
+  - **Borderless Feathered Mineral-Wash Hover Lens (`.living-lens`)**: Zero rectangular borders (`border: none`), `98%` mineral-paper core + `12px` blur (zero bleed-through) + `20px` outer perimeter feathering + live `html[data-tex]` optical engraving wash, showing KaTeX formulas, tensor shape pills, data-flow explanations, and polymorphic `microVisual` charts on hover with smooth `opacity/transform/filter` transitions.
 - **Anti-Box / Anti-Card Discipline**: Prose, math displays, theorems, tables (`.swiss-table` Booktabs), interactive calculators, and marginalia breathe directly on warm mineral archival paper (`#F4F4EE` default) separated strictly by whitespace and `1px` hairlines. Never wrap sections in nested white rounded boxes, drop shadows, or rainbow border pills.
 - **Five Theme-Reactive Mineral Palettes**: `moss` (**Moss Light**, default), `harbor` (**Harbor Dawn**), `sage` (**Sage Horizon**), `kelp` (**Kelp Forest**), and `yuzu` (**Yuzu Grove**). Map SVG diagram/motion colors via CSS custom properties (`var(--k)`, `var(--v)`, `var(--q)`, `var(--bg-paper)`, `var(--rule-heavy)`) so every theme switch recolors the entire page and all interactive SVGs live.
 - **100% Offline Bilingual Typography Stack**:
@@ -86,11 +87,11 @@ Every complete interactive monograph follows a cohesive progressive arc, assigni
 - **Execution Order**: Call `renderMath(document.body)` and `highlightAllCodeBlocks()` **before** `initAnnotations(...)`, then run `initCitations()` and `initGlossary(entries)`. Verify zero overlapping target substrings against `.rn` spans or KaTeX `$...$`, avoid wrapping a `.term-gloss` tag across an annotation's `highlightText` substring, and keep Spotlight sleek at initial load instead of duplicating `#01` right above `#01`.
 
 ## 5. Offline-First Packaging & API Reference
-1. **Copy-and-Go Bundle**: Copy [swiss-system.css](./resources/swiss-system.css), [pedagogy-engine.js](./resources/pedagogy-engine.js), and the full offline [vendor/](./resources/vendor/) folder (`plus-jakarta`, `roboto-mono`, `lxgw`, `katex`, `rough-notation.iife.js`, `scrollama.min.js`, `three.min.js`) into `<course>/assets/`.
-2. **HTML Boilerplate & Engine Signatures**: Follow [v6-api-reference.md](./references/v6-api-reference.md) for the exact `<head>` / `<script>` tags and `window.SwissPedagogy` options.
+1. **Copy-and-Go Bundle**: Copy [swiss-system.css](./resources/swiss-system.css), [living-arch.css](./resources/living-arch.css), [pedagogy-engine.js](./resources/pedagogy-engine.js), [living-arch-engine.js](./resources/living-arch-engine.js), and the full offline [vendor/](./resources/vendor/) folder (`plus-jakarta`, `roboto-mono`, `lxgw`, `katex`, `rough-notation.iife.js`, `scrollama.min.js`, `three.min.js`) into `<course>/assets/`.
+2. **HTML Boilerplate & Engine Signatures**: Follow [v6-api-reference.md](./references/v6-api-reference.md) for exact `<head>` / `<script>` tags, `window.SwissPedagogy`, and `window.LivingArchEngine`, and [living-architecture-spec.md](./references/living-architecture-spec.md) for living architecture plate copy contracts.
 3. **Zero CDN / Zero ESM**: Never inject external CDN URLs or `<script type="module">` tags so opening via `file://` works instantaneously without CORS issues or internet access.
 
 ## 6. Academic Rigor Audit & Dual Verification (Mandatory)
 1. **Academic Rigor Audit**: Audit all headings, `.swiss-theorem` headers, equations, and quiz explanations against [academic-rigor-checklist.md](./references/academic-rigor-checklist.md) — zero coined theorems (`THEOREM X.Y` for informal rules), precise mathematical terms, explicit empirical boundaries, and strict 2D-vs-3D modality discipline.
 2. **Static & Anti-Regression Verification**: Run `python <skill>/scripts/verify_course.py <course_dir>` to confirm exit code `0`: zero JS syntax errors, zero missing IDs, 100% annotation highlight/formula/glossary matches, zero missing local assets, zero CDN/module tags, `.code-line` non-flex guard, `.rn-nowrap` single-line guard, and zero rigor flags.
-3. **Headless Chrome CDP / Browser QA**: Inspect rendered pages at `1440×940` and `780×940` verifying zero console/runtime errors, all vendored fonts loaded, zero `.katex-error`, `scrollWidth <= innerWidth`, working theme switching, working PPT SVG/PNG export, working Scrollama sticky pinning, and crisp visual spacing via screenshots.
+3. **Headless Chrome CDP / Browser QA**: Inspect rendered pages at `1440×940` and `780×940` verifying zero console/runtime errors, all vendored fonts loaded, zero `.katex-error`, `scrollWidth <= innerWidth`, working theme/texture switching, borderless `.living-lens` hover fade-in/out (`opacity 1↔0`, zero bleed-through, zero raw ASCII subscripts inside SVG `<text>`), working PPT SVG/PNG export, working Scrollama sticky pinning, and crisp visual spacing via screenshots.
